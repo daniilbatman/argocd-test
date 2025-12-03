@@ -1,0 +1,9 @@
+{{- range $name, $app := .Values.apps }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ printf "%s-%s-html" $.Release.Name $name }}
+data:
+  index.html: "<h1>{{ $name }} is running!</h1>"
+---
+{{- end }}

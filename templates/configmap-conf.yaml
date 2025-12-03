@@ -1,0 +1,12 @@
+{{- range $name, $app := .Values.apps }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ printf "%s-%s-conf" $.Release.Name $name }}
+data:
+  example.conf: |
+    server {
+      listen {{ $app.servicePort }};
+    }
+---
+{{- end }}

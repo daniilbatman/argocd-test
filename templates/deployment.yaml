@@ -1,0 +1,24 @@
+{{- range $name, $app := .Values.apps }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ printf "%s-%s" $.Release.Name $name }}
+  labels:
+    app: {{ printf "%s-%s" $.Release.Name $name }}
+spec:
+  replicas: {{ $app.replicas }}
+  selector:
+    matchLabels:
+      app: {{ printf "%s-%s" $.Release.Name $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ printf "%s-%s" $.Release.Name $name }}
+    spec:
+      containers:
+      - name: {{ $name }}
+        image: {{ $app.image }}
+        ports:
+        - containerPort: {{ $app.servicePort }}
+---
+{{- end }}

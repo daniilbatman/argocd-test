@@ -1,0 +1,5 @@
+apiVersion: v2
+name: mychart
+description: Общий HelmChart для двух приложений (OpenResty и Nginx)
+version: 0.1.0
+appVersion: "1.0"

@@ -1,0 +1,17 @@
+{{- range $name, $app := .Values.apps }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ printf "%s-%s" $.Release.Name $name }}
+  labels:
+    app: {{ printf "%s-%s" $.Release.Name $name }}
+spec:
+  selector:
+    app: {{ printf "%s-%s" $.Release.Name $name }}
+  ports:
+    - protocol: TCP
+      port: {{ $app.servicePort }}
+      targetPort: {{ $app.servicePort }}
+  type: ClusterIP
+---
+{{- end }}

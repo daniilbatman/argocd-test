@@ -1,0 +1,9 @@
+apps:
+  openresty:
+    replicas: 1
+    image: openresty/openresty:latest
+    servicePort: 80
+  nginx:
+    replicas: 1
+    image: nginx:latest
+    servicePort: 80
